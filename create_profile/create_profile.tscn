@@ -1,0 +1,101 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0flamimgk5jl"]
+
+[ext_resource type="Script" uid="uid://d3c6oxglx810r" path="res://create_profile/create_profile.gd" id="1_ba2sm"]
+
+[node name="create profile" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ba2sm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -20.0
+offset_right = 34.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Name" type="LineEdit" parent="VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+placeholder_text = "*Name"
+
+[node name="class" type="OptionButton" parent="VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "11"
+popup/item_0/id = 1
+popup/item_1/text = "12"
+popup/item_1/id = 2
+
+[node name="sem" type="OptionButton" parent="VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "1st sem"
+popup/item_0/id = 0
+popup/item_1/text = "2nd sem"
+popup/item_1/id = 1
+popup/item_2/text = "3rd sem"
+popup/item_2/id = 2
+popup/item_2/disabled = true
+popup/item_3/text = "4th sem"
+popup/item_3/id = 3
+popup/item_3/disabled = true
+
+[node name="phone" type="LineEdit" parent="VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+placeholder_text = "phone"
+
+[node name="role" type="OptionButton" parent="VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "student"
+popup/item_0/id = 0
+popup/item_1/text = "teacher"
+popup/item_1/id = 1
+
+[node name="teacher_code" type="LineEdit" parent="VBoxContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+placeholder_text = "enter teacher code"
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(109.16, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "done"
+
+[connection signal="item_selected" from="VBoxContainer/class" to="." method="_on_class_item_selected"]
+[connection signal="item_selected" from="VBoxContainer/role" to="." method="_on_role_item_selected"]
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
