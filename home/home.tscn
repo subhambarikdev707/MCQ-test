@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://bp6gubo36rsbs"]
+[gd_scene load_steps=2 format=3 uid="uid://bp6gubo36rsbs"]
+
+[ext_resource type="Script" uid="uid://d2500pjoq04ec" path="res://home/home.gd" id="1_eg57e"]
 
 [node name="home" type="Node"]
+script = ExtResource("1_eg57e")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
@@ -10,6 +13,63 @@ anchor_bottom = 1.0
 offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.042
+anchor_top = 0.094
+anchor_right = 0.958
+anchor_bottom = 0.918
+offset_left = -0.160002
+offset_top = -0.149994
+offset_right = 0.159973
+offset_bottom = -0.429993
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 20
+
+[node name="Label2" type="Label" parent="Control/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 42
+text = "tests"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(400, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer/ScrollContainer"]
+custom_minimum_size = Vector2(400, 0.795)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Button" type="Button" parent="Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 29
+text = "frist test"
+
+[node name="Button2" type="Button" parent="Control/PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 29
+text = "frist test"
 
 [node name="Label" type="Label" parent="Control"]
 layout_mode = 1
@@ -24,58 +84,25 @@ offset_right = 75.56
 offset_bottom = 24.32
 text = "ECO adda"
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="add questuion" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 139.0
+offset_top = 18.0
+offset_right = 269.0
+offset_bottom = 54.0
+text = "add questuion"
+
+[node name="profile" type="Button" parent="."]
+unique_name_in_owner = true
 anchors_preset = -1
-anchor_left = 0.042
-anchor_top = 0.094
-anchor_right = 0.958
-anchor_bottom = 0.918
-offset_left = -0.160002
-offset_top = 0.32
-offset_right = 0.159973
-offset_bottom = 0.039978
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
+anchor_left = 0.585
+anchor_top = 0.025
+anchor_right = 0.952
+anchor_bottom = 0.075
+offset_left = 0.199982
+offset_right = 0.039978
+text = "student name"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
-layout_mode = 2
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_bottom = 20
-
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 42
-text = "tests"
-
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer"]
-custom_minimum_size = Vector2(400, 500)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/ScrollContainer"]
-custom_minimum_size = Vector2(400, 0.795)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 26
-alignment = 1
-
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 29
-text = "frist test"
-
-[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/ScrollContainer/VBoxContainer"]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 29
-text = "frist test"
+[connection signal="pressed" from="add questuion" to="." method="_on_add_questuion_pressed"]
+[connection signal="pressed" from="profile" to="." method="_on_profile_pressed"]
